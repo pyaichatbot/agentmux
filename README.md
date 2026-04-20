@@ -2,6 +2,8 @@
 
 **Linux-native multi-agent orchestration on tmux + Unix sockets.**
 
+Maintained by **Praveen Yellamaraju** ([`pyaichatbot`](https://github.com/pyaichatbot)).
+
 Coordinate Claude Code, Codex, Aider, Gemini, Cursor (or any CLI agent) from
 one terminal. No Electron. No new terminal emulator. Just tmux.
 
