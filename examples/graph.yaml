@@ -1,0 +1,32 @@
+name: add-health-endpoint
+description: End-to-end feature delivery via DAG.
+
+tasks:
+  - name: plan
+    agent: planner
+    prompt: |
+      Design an approach for adding a GET /health endpoint to the Flask app.
+      Include: route location, response shape, any dependencies to inject.
+      Output as a markdown plan.
+    deps: []
+
+  - name: research
+    agent: researcher
+    prompt: |
+      Find existing /health conventions (k8s, Spring Boot) and summarize
+      the fields that should be returned.
+    deps: []
+
+  - name: implement
+    agent: executor
+    prompt: |
+      Implement the GET /health endpoint per the plan. Include a unit test.
+      Commit with message: "feat: /health endpoint".
+    deps: [plan, research]
+
+  - name: review
+    agent: reviewer
+    prompt: |
+      Run the full test suite. Verify /health returns 200 with the expected
+      JSON. Return pass/fail with details.
+    deps: [implement]

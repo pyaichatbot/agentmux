@@ -1,0 +1,8 @@
+{
+  "name": "hello-world",
+  "description": "Minimal two-task graph.",
+  "tasks": [
+    {"name": "plan", "agent": "planner", "prompt": "Plan a hello world.", "deps": []},
+    {"name": "code", "agent": "executor", "prompt": "Implement it.", "deps": ["plan"]}
+  ]
+}
